@@ -1,0 +1,60 @@
+{% extends 'base.html' %} {% block title %}Edit Booking | Movie Ticket Booker{% endblock
+%} {% block content %}
+<section class="card form-card reveal">
+  <div class="section-header">
+    <h2>Edit Booking #{{ booking.id }}</h2>
+    <a
+      class="btn btn-ghost"
+      href="{{ url_for('bookings.view_booking', booking_id=booking.id) }}"
+      >Back</a
+    >
+  </div>
+
+  <form method="POST" class="booking-form">
+    <label>
+      Movie Title
+      <input type="text" name="movie_title" value="{{ booking.movie_title }}" required />
+    </label>
+    <label>
+      Customer Name
+      <input
+        type="text"
+        name="customer_name"
+        value="{{ booking.customer_name }}"
+        required
+      />
+    </label>
+    <label>
+      Show Date
+      <input
+        type="date"
+        name="show_date"
+        value="{{ booking.show_date.strftime('%Y-%m-%d') }}"
+        required
+      />
+    </label>
+    <label>
+      Show Time
+      <input type="text" name="show_time" value="{{ booking.show_time }}" required />
+    </label>
+    <label>
+      Seat Number
+      <input type="text" name="seat_number" value="{{ booking.seat_number }}" required />
+    </label>
+    <label>
+      Number of Tickets
+      <input
+        type="number"
+        name="tickets"
+        min="1"
+        value="{{ booking.tickets }}"
+        required
+      />
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save Changes</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

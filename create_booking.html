@@ -1,0 +1,40 @@
+{% extends 'base.html' %} {% block title %}Create Booking | Movie Ticket Booker{%
+endblock %} {% block content %}
+<section class="card form-card reveal">
+  <div class="section-header">
+    <h2>Create New Booking</h2>
+    <a class="btn btn-ghost" href="{{ url_for('bookings.index') }}">Back</a>
+  </div>
+
+  <form method="POST" class="booking-form">
+    <label>
+      Movie Title
+      <input type="text" name="movie_title" value="{{ form_data.get('movie_title', '') }}" required />
+    </label>
+    <label>
+      Customer Name
+      <input type="text" name="customer_name" value="{{ form_data.get('customer_name', '') }}" required />
+    </label>
+    <label>
+      Show Date
+      <input type="date" name="show_date" value="{{ form_data.get('show_date', '') }}" required />
+    </label>
+    <label>
+      Show Time
+      <input type="text" name="show_time" value="{{ form_data.get('show_time', '') }}" placeholder="e.g., 7:30 PM" required />
+    </label>
+    <label>
+      Seat Number
+      <input type="text" name="seat_number" value="{{ form_data.get('seat_number', '') }}" placeholder="e.g., B12" required />
+    </label>
+    <label>
+      Number of Tickets
+      <input type="number" name="tickets" min="1" value="{{ form_data.get('tickets', '1') }}" required />
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Create Booking</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

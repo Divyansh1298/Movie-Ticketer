@@ -1,0 +1,80 @@
+{% extends 'base.html' %} {% block title %}Dashboard | Movie Ticket Booker{% endblock
+%} {% block content %}
+<section class="hero card reveal">
+  <h1>Book Better Movie Nights</h1>
+  <p>
+    Track every reservation in one place. Fast edits, clean records, and a
+    smooth workflow.
+  </p>
+  <form method="GET" class="search-form">
+    <input
+      type="text"
+      name="q"
+      value="{{ search }}"
+      placeholder="Search by movie, customer, or seat"
+    />
+    <button class="btn btn-secondary" type="submit">Search</button>
+    {% if search %}
+    <a class="btn btn-ghost" href="{{ url_for('bookings.index') }}">Reset</a>
+    {% endif %}
+  </form>
+</section>
+
+<section class="card reveal delay-1">
+  <div class="section-header">
+    <h2>All Bookings</h2>
+    <span class="badge">{{ bookings|length }} Records</span>
+  </div>
+
+  {% if bookings %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Movie</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Seat</th>
+          <th>Tickets</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.movie_title }}</td>
+          <td>{{ booking.customer_name }}</td>
+          <td>{{ booking.show_date.strftime('%d %b %Y') }}</td>
+          <td>{{ booking.show_time }}</td>
+          <td>{{ booking.seat_number }}</td>
+          <td>{{ booking.tickets }}</td>
+          <td class="actions">
+            <a
+              class="btn btn-small btn-secondary"
+              href="{{ url_for('bookings.view_booking', booking_id=booking.id) }}"
+              >View</a
+            >
+            <a
+              class="btn btn-small"
+              href="{{ url_for('bookings.edit_booking', booking_id=booking.id) }}"
+              >Edit</a
+            >
+            <form
+              method="POST"
+              action="{{ url_for('bookings.delete_booking', booking_id=booking.id) }}"
+              onsubmit="return confirm('Delete this booking?');"
+            >
+              <button type="submit" class="btn btn-small btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No bookings found. Click New Booking to add one.</p>
+  {% endif %}
+</section>
+{% endblock %}
